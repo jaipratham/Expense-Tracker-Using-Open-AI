@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2>Welcome, {{ current_user.username }}</h2>
+<p>Track your expenses easily using OCR or manual input.</p>
+
+<!-- Existing Add Expense Link -->
+<a href="{{ url_for('main.add_expense') }}">Add Expense</a>
+
+<!-- 🆕 New Analyze Expenses Link -->
+<br><br>
+<a href="{{ url_for('main.analyze_expenses') }}">Analyze Expenses</a>
+
+{% endblock %}

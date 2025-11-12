@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Expense{% endblock %}
+
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='add_expense.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2 style="text-align:center;">Add Expense</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" enctype="multipart/form-data" class="add-expense-form">
+        <div class="form-sections">
+                        <label class="upload-box" id="drop-area">
+                <span>Drag & Drop your bill here</span>
+                <br>
+                <span>or</span>
+                <br>
+                <span id="file-name-display" style="display: none; color: #333; font-weight: bold; margin: 10px 0;"></span>
+                <label for="bill" id="drop-label">Click to Upload</label>
+                <input type="file" name="bill" id="bill" accept="image/*">
+            </label>
+
+                        <div class="manual-form">
+                <div class="input-group">
+                    <input type="number" step="0.01" name="amount" id="amount" placeholder=" ">
+                    <label for="amount">Amount</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="date" name="date" id="date" placeholder=" ">
+                    <label for="date">Date</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" name="category" id="category" placeholder=" ">
+                    <label for="category">Category</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" name="description" id="description" placeholder=" ">
+                    <label for="description">Description</label>
+                </div>
+            </div>
+        </div>
+        <button type="submit" class="submit-button">Add Expense</button>
+    </form>
+
+    {# PASTE THE NEW SCRIPT BLOCK HERE, replacing the old one #}
+    <script>
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const dropArea = document.querySelector('#drop-area');
+    const fileInput = document.querySelector('#bill');
+    const fileNameDisplay = document.querySelector('#file-name-display');
+    const dropLabel = document.querySelector('#drop-label');
+
+    let fileJustDropped = false; // NEW FLAG: Prevents immediate re-trigger after drop
+
+    console.log("DOM Content Loaded.");
+    console.log("dropArea found:", dropArea);
+    console.log("fileInput found:", fileInput);
+    console.log("fileNameDisplay found:", fileNameDisplay);
+    console.log("dropLabel found:", dropLabel);
+
+    function updateFileNameDisplay() {
+        console.log("updateFileNameDisplay called.");
+        if (fileInput && fileInput.files.length > 0) {
+            fileNameDisplay.textContent = 'File selected: ' + fileInput.files[0].name;
+            fileNameDisplay.style.display = 'block';
+            dropArea.classList.add('file-selected');
+        } else {
+            fileNameDisplay.textContent = '';
+            fileNameDisplay.style.display = 'none';
+            dropArea.classList.remove('file-selected');
+        }
+    }
+
+    // --- Drag and Drop Handling ---
+    dropArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropArea.classList.add('dragover');
+        console.log("Dragover event.");
+    });
+
+    ['dragleave', 'drop'].forEach(eventType => {
+        dropArea.addEventListener(eventType, () => {
+            dropArea.classList.remove('dragover');
+            console.log(eventType + " event (drag/drop leave).");
+        });
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+        e.preventDefault(); // Prevent browser from opening file directly
+        console.log("Drop event detected.");
+        if (e.dataTransfer.files.length > 0) {
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(e.dataTransfer.files[0]);
+            fileInput.files = dataTransfer.files;
+            
+            updateFileNameDisplay();
+            console.log("File dropped and assigned via new DataTransfer.");
+
+            // Set the flag to true and reset it after a very short delay
+            fileJustDropped = true;
+            setTimeout(() => {
+                fileJustDropped = false;
+                console.log("fileJustDropped flag reset.");
+            }, 50); // 50ms delay should be enough to catch synthetic click, adjust if needed
+        }
+    });
+
+    // --- File Input Change Handling ---
+    fileInput.addEventListener('change', () => {
+        console.log("File input change event detected.");
+        updateFileNameDisplay();
+    });
+
+    // --- Click Handling ---
+
+    // Listener for the specific "Click to Upload" span
+    dropLabel.addEventListener('click', (e) => {
+        e.preventDefault(); // Prevent any default span behavior
+        e.stopPropagation(); // Stop the click from bubbling up to the dropArea's listener
+        console.log("Drop label click event detected.");
+        
+        if (!fileJustDropped) { // Only trigger if a file wasn't just dropped
+            fileInput.click();
+            console.log("fileInput.click() triggered by dropLabel.");
+        } else {
+            console.log("Blocked fileInput.click() due to fileJustDropped flag (from dropLabel).");
+        }
+    });
+
+    // Listener for the general dropArea div
+    dropArea.addEventListener('click', (e) => {
+        // We only want to trigger fileInput.click() if the click
+        // wasn't already handled by dropLabel, or if it wasn't the hidden input itself.
+        if (e.target !== dropLabel && e.target !== fileInput) {
+            console.log("General dropArea click detected.");
+            if (!fileJustDropped) { // Only trigger if a file wasn't just dropped
+                fileInput.click();
+                console.log("fileInput.click() triggered by general dropArea click.");
+            } else {
+                console.log("Blocked fileInput.click() due to fileJustDropped flag (from general dropArea).");
+            }
+        } else {
+            console.log("Click handled by specific child or is fileInput itself. No general trigger.");
+        }
+    });
+
+    updateFileNameDisplay(); // Initial call
+});
+
+</script>
+
+</div>
+{% endblock %}

@@ -1,0 +1,239 @@
+/* --- General Form Container --- */
+.form-container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%;
+    /* display: flexbox; Removed this, it's not standard flexbox syntax */
+    max-width: 900px; /* Increased max-width to accommodate side-by-side elements */
+    margin: 40px auto; /* Center the form container on the page */
+    box-sizing: border-box;
+    display: flex; /* Added display: flex for the form-container itself if you want its direct children to align */
+    flex-direction: column; /* Stack children vertically within the form container */
+    align-items: center; /* Center items horizontally within the form container */
+}
+
+.form-container h2 {
+    margin-bottom: 30px;
+    color: #4a90e2;
+    font-size: 2em;
+    font-weight: 600;
+}
+
+/* This is the key container for side-by-side sections */
+.form-sections { /* Renamed from .add-expense-container based on the HTML change from previous response */
+    display: flex;
+    gap: 2rem; /* Space between the upload box and manual form */
+    justify-content: center;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    width: 100%; /* Ensure it takes full width of its parent */
+    margin-bottom: 20px; /* Space between sections and the submit button */
+}
+
+.upload-box {
+    flex: 1; /* Allows it to grow and shrink */
+    min-width: 280px; /* Adjusted slightly for better responsiveness */
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    display: flex; /* Make it a flex container */
+    flex-direction: column; /* Stack its content vertically */
+    justify-content: center; /* Center content vertically */
+    align-items: center; /* Center content horizontally */
+}
+
+.upload-box.dragover {
+    background-color: #e0f7fa;
+    border-color: #00acc1;
+}
+
+.upload-box span {
+    display: block;
+    margin: 0.5rem 0;
+    color: #555;
+    font-weight: 500;
+}
+
+/* The actual file input is hidden by JavaScript, but its styles don't directly apply here */
+input[type="file"] {
+    display: none;
+}
+
+#drop-label {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #4a90e2;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 10px 20px; /* Added padding to make it a more clickable button */
+    border: 1px solid #4a90e2; /* Added a subtle border */
+    border-radius: 5px; /* Rounded corners */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#drop-label:hover {
+    background-color: #4a90e2;
+    color: white;
+}
+
+
+.manual-form {
+    flex: 1; /* Allows it to grow and shrink */
+    min-width: 280px; /* Adjusted slightly for consistency */
+    display: flex; /* Make it a flex container */
+    flex-direction: column; /* Stack its content vertically */
+    gap: 20px; /* Space between input groups */
+}
+
+/* Form Grouping for Input Fields */
+.input-group {
+    position: relative;
+    /* margin-bottom: 25px; Removed margin-bottom here as gap in .manual-form handles spacing */
+    margin-bottom: 25px; /* Ensure it takes full width of its parent */
+}
+
+.input-group input:not([type="file"]) {
+    width: 100%;
+    padding: 15px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f9f9f9;
+    box-sizing: border-box;
+}
+
+.input-group input:not([type="file"]):focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 8px rgba(74, 144, 226, 0.2);
+}
+
+/* Placeholder-as-label effect for non-file inputs */
+.input-group label {
+   display: block; /* Already set, but good to be explicit */
+      width: fit-content; /* Or a specific width */
+      margin-left: auto;
+      margin-right: auto;
+      /* or shorthand */
+      margin: 0 auto; /* Ensures it's transparent by default */
+}
+
+/*.input-group input:not([type="file"]):focus + label,
+.input-group input:not([type="file"]):not(:placeholder-shown) + label {
+    top: -8px;
+    left: 8px;
+    font-size: 0.75em;
+    color: #4a90e2;
+    background-color: #fff; 
+    padding: 0 4px;
+    transform: translateY(0);
+    z-index: 1; /
+}*/
+
+/* Specific styling for file input (if you were to display it, which you're not) */
+/* These rules are effectively moot because input[type="file"] is display: none; */
+/* .input-group input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    box-sizing: border-box;
+}
+
+.input-group input[type="file"] + label {
+    position: static;
+    transform: none;
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+    color: #333;
+    font-size: 0.9em;
+    font-weight: 500;
+} */
+
+
+/* Submit Button Styles (general for all forms) */
+.submit-button {
+    background-color: #4a90e2;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    width: 100%; /* Make button span full width of form-container */
+    max-width: 400px; /* Limit button max width, can be adjusted */
+    margin-top: 20px;
+}
+
+.submit-button:hover {
+    background-color: #357ABD;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.submit-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.flash-messages {
+    margin: 10px auto;
+    padding: 10px;
+    max-width: 600px;
+    text-align: center;
+}
+
+.flash {
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.flash-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.flash-error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.flash-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .form-sections {
+        flex-direction: column; /* Stack upload and manual forms vertically on smaller screens */
+        gap: 30px; /* Add more space when stacked */
+    }
+
+    .form-container {
+        padding: 20px; /* Reduce padding on smaller screens */
+        margin: 20px auto;
+    }
+}
+
+@media (max-width: 500px) {
+    .form-container {
+        border-radius: 0; /* Remove border-radius on very small screens for edge-to-edge feel */
+        box-shadow: none; /* Remove shadow on very small screens */
+    }
+}

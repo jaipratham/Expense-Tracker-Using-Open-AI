@@ -1,0 +1,126 @@
+/* General Body Styling for Centering and Background */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #9face6); /* Subtle gradient background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Full viewport height */
+    margin: 0;
+    color: #333;
+}
+
+/* Login Container Styles */
+.login-container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Soft shadow */
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box; /* Include padding in width */
+    position: relative;
+    overflow: hidden; /* For any potential background elements */
+}
+
+.login-container h2 {
+    margin-bottom: 30px;
+    color: #4a90e2; /* A nice blue heading */
+    font-size: 2em;
+    font-weight: 600;
+}
+
+/* Form Grouping for Input Fields */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Space between input groups */
+}
+
+.input-group {
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f9f9f9; /* Slightly off-white input background */
+}
+
+.input-group input:focus {
+    border-color: #4a90e2; /* Blue border on focus */
+    box-shadow: 0 0 8px rgba(74, 144, 226, 0.2); /* Soft blue glow */
+}
+
+/* Placeholder-as-label effect */
+.input-group label {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    color: #888;
+    pointer-events: none; /* Make label unclickable */
+    transition: all 0.3s ease;
+    font-size: 1em;
+}
+
+/* When input is focused or has content, move label up */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: 0;
+    left: 10px;
+    font-size: 0.75em;
+    color: #4a90e2;
+    background-color: #fff;
+    padding: 0 5px;
+    transform: translateY(-50%) translateX(-5px); /* Adjust position slightly */
+}
+
+/* Login Button Styles */
+.login-button {
+    background-color: #4a90e2; /* Primary blue button */
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+.login-button:hover {
+    background-color: #357ABD; /* Darker blue on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* More prominent shadow */
+}
+
+.login-button:active {
+    transform: translateY(0); /* Press down effect */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Register Link Styles */
+.register-link {
+    margin-top: 25px;
+    font-size: 0.95em;
+    color: #666;
+}
+
+.register-link a {
+    color: #4a90e2; /* Blue link color */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.register-link a:hover {
+    color: #357ABD; /* Darker blue on hover */
+    text-decoration: underline; /* Underline on hover */
+}

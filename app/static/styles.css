@@ -1,0 +1,143 @@
+/* --- General Body and Container Styles (UPDATE THIS SECTION) --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Changed font for a modern look */
+    background-color: #f4f7f6; /* Light background for the overall page */
+    margin: 0; /* IMPORTANT: Remove default body margin */
+    padding: 0; /* IMPORTANT: Remove default body padding */
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px; /* Max width for your main content */
+    margin: 20px auto; /* Center content with some top/bottom margin */
+    padding: 0 20px; /* Padding on sides for smaller screens, overrides the old 2em padding */
+}
+
+/* --- Navigation Bar Styles (These look good, no changes needed from previous suggestion) --- */
+nav {
+    background-color: #ffffff; /* White background for the nav bar */
+    padding: 15px 20px; /* Vertical and horizontal padding */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Subtle shadow for depth */
+    display: flex; /* Use Flexbox for alignment */
+    justify-content: flex-end; /* Align items to the right */
+    align-items: center; /* Vertically center items */
+    gap: 25px; /* Space between navigation links */
+    position: sticky; /* Make the nav bar sticky at the top */
+    top: 0;
+    z-index: 1000; /* Ensure it stays on top of other content */
+    border-bottom: 1px solid #eee; /* Light border at the bottom */
+}
+
+/* Optional: If you want to add a logo or app name to the left of the nav links */
+/*
+nav::before {
+    content: "ExpenseTracker";
+    margin-right: auto; /* Pushes the nav links to the right */
+/* font-weight: bold;
+    font-size: 1.4em;
+    color: #4a90e2;
+}
+*/
+
+nav a {
+    text-decoration: none; /* Remove underline from links */
+    color: #555; /* Default link color */
+    font-weight: 500; /* Slightly bolder text */
+    padding: 8px 15px; /* Padding around links for better click area */
+    border-radius: 5px; /* Slightly rounded corners for hover effect */
+    transition: all 0.3s ease; /* Smooth transitions for hover effects */
+}
+
+nav a:hover {
+    background-color: #e0f2f7; /* Light blue background on hover */
+    color: #3b82f6; /* Darker blue text on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+nav a:active {
+    transform: translateY(0); /* Press down effect */
+}
+
+/* Optional: Style for the active/current link */
+/* You would need to add a class to the active link dynamically from Flask, e.g.,
+   <a href="{{ url_for('main.home') }}" class="{% if request.endpoint == 'main.home' %}active{% endif %}">Home</a>
+*/
+nav a.active {
+    background-color: #4a90e2; /* Primary blue background for active link */
+    color: white;
+    box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
+}
+nav a.active:hover {
+    background-color: #357ABD; /* Darker blue on hover for active link */
+}
+
+
+/* --- Other General Styles (Review and keep or modify as needed) --- */
+/*
+The current `input, button` rule is very generic and will likely conflict with
+your login page's specific input/button styling if `login.css` is loaded AFTER `styles.css`.
+You might want to make these more specific or less intrusive here,
+or ensure `login.css` has higher specificity.
+*/
+input, button {
+  margin: 0.5em 0;
+  padding: 0.5em;
+  width: 100%;
+  max-width: 300px; /* This max-width might be too restrictive if you want full width inputs elsewhere */
+  box-sizing: border-box; /* Add this to ensure padding doesn't expand width */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px; /* Add some space above tables */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Subtle shadow for tables */
+  background-color: #fff;
+  border-radius: 8px; /* Rounded corners for tables */
+  overflow: hidden; /* Ensures rounded corners apply to content */
+}
+
+th, td {
+  padding: 1em; /* Increased padding for better readability */
+  border-bottom: 1px solid #eee; /* Lighter border */
+  text-align: left;
+}
+
+th {
+    background-color: #f8f8f8; /* Light background for table headers */
+    font-weight: 600;
+    color: #555;
+}
+
+tr:last-child td {
+    border-bottom: none; /* No border for the last row */
+}
+
+/* --- Flash Messages (general styles) --- */
+.flashes {
+    list-style-type: none;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    /* Reset default ul/li margins/paddings if needed */
+    margin-left: 0;
+    padding-left: 0;
+}
+
+.flashes li {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    background-color: #e6f7e6; /* Greenish for success */
+    color: #3c763d;
+    border: 1px solid #d6e9c6;
+    /* You might want to remove the default list-style-type from individual list items too */
+    list-style-type: none;
+}
+
+/* Example for error/warning flashes - you'd need to add categories to your Flask flash messages */
+/* .flashes li.error { background-color: #f2dede; color: #a94442; border-color: #ebccd1; } */
+/* .flashes li.warning { background-color: #fcf8e3; color: #8a6d3b; border-color: #faebcc; } */
+/* .flashes li.info { background-color: #d9edf7; color: #31708f; border-color: #bce8f1; } */
